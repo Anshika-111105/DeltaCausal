@@ -63,28 +63,7 @@ class ModelTrainer:
         experiment_id: Optional[str] = None,
         model_types: Optional[List[str]] = None,
     ) -> Tuple[Dict[str, Any], CausalPreprocessor, TrainingExperimentRecord]:
-        """Fit preprocessor, baselines, and uplift learners on training set.
-
-        Parameters
-        ----------
-        train_df : pd.DataFrame
-            Pre-split training partition.
-        feature_cols : List[str]
-            Covariate names.
-        treatment_col : str
-            Treatment indicator.
-        outcome_col : str
-            Outcome indicator.
-        experiment_id : Optional[str]
-            Unique experiment identifier.
-        model_types : Optional[List[str]]
-            Subset of models to train. Defaults to all models.
-
-        Returns
-        -------
-        Tuple[Dict[str, Any], CausalPreprocessor, TrainingExperimentRecord]
-            Trained models dictionary, preprocessor, and experiment metadata.
-        """
+        """Fit preprocessor, baselines, and uplift learners on training set."""
         if experiment_id is None:
             ts = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
             experiment_id = f"exp_{ts}"
